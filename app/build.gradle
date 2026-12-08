@@ -98,7 +98,6 @@ android {
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -126,6 +125,14 @@ android {
         lite {
             buildConfigField "boolean", "enableUpdate", "true"
             buildConfigField "String", "defaultAppUrl", "\"\""
+        }
+        lampada {
+            applicationId "ru.adtomsk.lampada"
+            versionCode 591 * 1000 + (System.getenv('LAMPADA_N') ?: '0').toInteger()
+            versionName "1.13.7." + (System.getenv('LAMPADA_N') ?: '0')
+            ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
+            buildConfigField "boolean", "enableUpdate", "false"
+            buildConfigField "String", "defaultAppUrl", "\"http://192.168.133.45:9118/\""
         }
         full {
             buildConfigField "boolean", "enableUpdate", "false"
@@ -220,4 +227,5 @@ dependencies {
     liteApi fileTree(dir: 'libs', include: ['xwalk_shared_library-23.53.589.4.aar'])
     ruStoreApi fileTree(dir: 'libs', include: ['xwalk_shared_library-23.53.589.4.aar'])
     fullApi fileTree(dir: 'libs', include: ['xwalk_core_library-23.53.589.4.aar'])
+    lampadaApi fileTree(dir: 'libs', include: ['xwalk_core_library-23.53.589.4.aar'])
 }
